@@ -1,0 +1,222 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>رسالة إلك ❤️</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;
+ display:flex;align-items:center;justify-content:center;
+ padding:35px 15px;
+ overflow-x:hidden;
+ font-family:Tahoma,Arial,sans-serif;
+ color:#ffe4f0;
+ background:
+ radial-gradient(ellipse at 50% 20%,#501333 0%,transparent 55%),
+ linear-gradient(145deg,#090511,#20091f,#100817);
+}
+body:before{
+ content:"";position:fixed;inset:0;
+ pointer-events:none;
+ background:radial-gradient(circle at 50% 50%,#ff278522,transparent 65%);
+}
+.particles span{
+ position:fixed;bottom:-30px;
+ color:#ff5caa;
+ animation:float 9s linear infinite;
+ opacity:.65;pointer-events:none;
+}
+@keyframes float{
+ to{transform:translateY(-115vh) rotate(360deg);opacity:0}
+}
+.wrapper{
+ width:100%;max-width:440px;
+ position:relative;z-index:2;
+}
+.envelope{
+ height:175px;display:flex;
+ align-items:center;justify-content:center;
+ position:relative;
+}
+.envelope:before{
+ content:"";width:190px;height:120px;
+ position:absolute;
+ border:1px solid #ff80bc99;
+ border-radius:18px;
+ background:linear-gradient(135deg,#ffb1d522,#a3006544);
+ box-shadow:0 0 35px #ff278855,inset 0 0 25px #ff7bb522;
+ transform:rotate(-5deg);
+}
+.envelope:after{
+ content:"";position:absolute;
+ width:150px;height:95px;
+ border-bottom:1px solid #ff9acb88;
+ border-right:1px solid #ff9acb88;
+ transform:rotate(45deg) translate(-10px,-10px);
+ opacity:.6;
+}
+.seal{
+ z-index:2;width:72px;height:72px;
+ display:grid;place-items:center;
+ border-radius:50%;
+ font-size:43px;
+ background:radial-gradient(circle at 35% 25%,#ffb4da,#f01882 65%,#830b4b);
+ box-shadow:0 0 25px #ff2788,0 0 60px #ff278855;
+ animation:heartbeat 1.5s infinite;
+}
+@keyframes heartbeat{
+ 50%{transform:scale(1.12);filter:brightness(1.2)}
+}
+.rose{
+ position:absolute;right:10px;top:27px;
+ font-size:47px;filter:drop-shadow(0 0 12px #fa246d);
+ transform:rotate(-20deg);
+}
+.card{
+ position:relative;
+ padding:27px 23px 24px;
+ text-align:center;
+ border:1px solid #ff78b96b;
+ border-radius:28px;
+ background:linear-gradient(145deg,#ffffff12,#ff4e9b0b);
+ backdrop-filter:blur(16px);
+ box-shadow:0 0 35px #f52b8022,inset 0 0 30px #ff91c00c;
+}
+.line{
+ height:1px;
+ width:75%;margin:5px auto 23px;
+ background:linear-gradient(90deg,transparent,#ff5ba7,transparent);
+}
+h1{
+ font-size:27px;color:#ff9fc9;
+ text-shadow:0 0 18px #ff3e94;
+ margin:15px 0 24px;
+}
+p{
+ font-size:17px;line-height:2.15;
+ min-height:150px;
+ display:flex;align-items:center;justify-content:center;
+ margin:0;
+ color:#ffe8f2;
+ transition:opacity .3s,transform .3s;
+}
+button{
+ width:85%;max-width:270px;
+ margin:20px auto 20px;
+ padding:15px;
+ border:1px solid #ffb2d5;
+ border-radius:40px;
+ background:linear-gradient(110deg,#ff83b9,#e51b78,#ff80b6);
+ box-shadow:0 0 25px #ff318b88,inset 0 1px 8px #ffffff88;
+ color:#390c27;font-size:18px;
+ font-weight:bold;cursor:pointer;
+ transition:.25s;
+}
+button:active{transform:scale(.94)}
+.footer{
+ font-size:13px;color:#ffb4d1;
+ margin-top:7px;
+}
+.deco{
+ color:#ff55a5;font-size:25px;
+ letter-spacing:15px;margin:20px 0 0;
+}
+</style>
+</head>
+
+<body>
+<div class="particles" id="particles"></div>
+
+<div class="wrapper">
+ <div class="envelope">
+  <div class="rose">🌹</div>
+  <div class="seal">♥</div>
+ </div>
+
+ <div class="card">
+  <div class="line"></div>
+
+  <div style="color:#ff69aa;font-size:22px">♡ ━━━━━ ♡</div>
+
+  <h1 id="title">عندي إلك موضوع...</h1>
+
+  <p id="words">
+   بصراحة مش عارف من وين أبلّش،
+   بس في شغلة من زمان بدي أحكيلك ياها...
+   وضروري تقري للآخر 😉
+  </p>
+
+  <button id="next" onclick="next()">كمّلي &nbsp; ❯</button>
+
+  <div class="line"></div>
+
+  <div class="footer" id="footer">
+   🙈 رسالة سرية جداً... تقريباً
+  </div>
+
+  <div class="deco">♡ ✧ ♡</div>
+ </div>
+</div>
+
+<script>
+const pages=[
+["أول شي...","يمكن تستغربي ليش عملت كل هالقصة، بس صدقيني في سبب، ومو أي سبب... يعني سبب مهم، أو يمكن مش مهم، بس خلينا نكمل."],
+["المهم اسمعي...","في أشياء بالحياة ما بتنعرف من أول مرة، وفي أشياء بدها تفكير، وفي أشياء الواحد بيضل يفكر فيها ساعات وأيام..."],
+["وبصراحة...","كنت عم فكر كيف أرتّب الكلام، لأن الموضوع حساس شوي، وما بدي تفهميني غلط، ولا تفهميني صح قبل ما أخلص."],
+["في شغلة كمان...","بتعرفي لما يكون عندك كلام كتير بدك تحكيه، بس أول ما تيجي تحكي بتنسى كل شي؟ إي بالضبط هيك أنا هلأ."],
+["بس ركزي معي...","أنا ما عملت هالصفحة عبث، ولا قعدت أكتب كود وأتعب حالي هيك من دون سبب، أكيد في شي ورا الموضوع..."],
+["قربنا...","بدي أحكيلك شغلة، بس قبلها لازم تعرفي إنو في مقدمة، والمقدمة إلها مقدمة، والمقدمة تبع المقدمة بدها شوية وقت."],
+["لحظة لحظة...","نسيت وين وصلت... آه صح! المهم لا تستعجلي، لأن أهم جزء لسا ما إجا، مع إنو ما بعرف شو هو أهم جزء بالضبط."],
+["سؤال مهم...","إذا وصلتي لهون ولسا عم تقري، معناته عندك صبر مش طبيعي، وأنا بصراحة بلشت أحترم هالصبر 😂"],
+["بقي القليل...","هلق رح فوت بالموضوع مباشرة، بس قبلها خليني وضّح نقطة صغيرة، وهي إنو النقطة الصغيرة إلها علاقة بالنقطة الكبيرة..."],
+["آخر مقدمة والله...","يمكن تتوقعي إني رح قول شي رومانسي، ويمكن تتوقعي اعتراف، ويمكن تتوقعي مفاجأة... بس توقّعاتك كلها على مسؤوليتك 😂"],
+["وصلنا تقريباً...","خدي نفس عميق، ركزي بالشاشة، لا تسكري الصفحة، لا تروحي، لأن اللحظة الحاسمة صارت قريبة جداً..."],
+["بس قبل النهاية...","بدي أتأكد إنك قرأتي كل شي، لأن بصراحة تعبت وأنا بكتب، ومو معقول كل هالتعب يروح هيك..."],
+["اللحظة المنتظرة...","بعد كل هالمقدمات والتفكير والكلام الطويل، وبعد ما وصلنا لهالمرحلة التاريخية... عندي سؤال واحد بس..."]
+];
+
+let i=0;
+
+function next(){
+ const title=document.getElementById("title");
+ const words=document.getElementById("words");
+ const btn=document.getElementById("next");
+
+ words.style.opacity="0";
+ words.style.transform="translateY(10px)";
+
+ setTimeout(()=>{
+  if(i<pages.length){
+   title.textContent=pages[i][0];
+   words.textContent=pages[i][1];
+   i++;
+   btn.innerHTML=i===pages.length?"شو السؤال؟ 😭":"كمّلي &nbsp; ❯";
+  }else{
+   title.textContent="خلصتي؟";
+   words.innerHTML="روحي ادرسي 😂😂❤️<br><br>كل هالوقت عم تقري وما في شي أصلاً 😭";
+   btn.style.display="none";
+   document.querySelector(".seal").textContent="💀";
+   document.querySelector(".footer").textContent="انتهت الرسالة السرية بنجاح 😂";
+   document.querySelector(".rose").textContent="🌹";
+  }
+  words.style.opacity="1";
+  words.style.transform="translateY(0)";
+ },300);
+}
+
+const particles=document.getElementById("particles");
+setInterval(()=>{
+ const s=document.createElement("span");
+ s.textContent=["♡","♥","✦","💕"][Math.floor(Math.random()*4)];
+ s.style.left=Math.random()*100+"%";
+ s.style.fontSize=(12+Math.random()*20)+"px";
+ s.style.animationDuration=(6+Math.random()*7)+"s";
+ particles.appendChild(s);
+ setTimeout(()=>s.remove(),13000);
+},550);
+</script>
+</body>
+</html>
